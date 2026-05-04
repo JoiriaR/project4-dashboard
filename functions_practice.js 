@@ -1,0 +1,75 @@
+// Practice 3: Writing and Using Functions
+// Name: Joiria Rahman
+// Course: INFO-350
+
+// 1. Defining and Calling Functions
+function displayMessage(name) {
+  return "Hello, " + name + "! Welcome to my page.";
+}
+
+// Call the function and display the message in the console
+console.log(displayMessage("Joiria"));
+// 2. Working with Closures
+function userProfile(name, email, favoriteColor) {
+  // These variables are "stored" inside the closure
+  let userName = name;
+  let userEmail = email;
+  let userColor = favoriteColor;
+
+  // Return an inner function that can retrieve OR update the stored values
+  return function (action, newData) {
+    if (action === "get") {
+      return {
+        name: userName,
+        email: userEmail,
+        color: userColor
+      };
+    }
+
+    if (action === "update") {
+      userName = newData.name;
+      userEmail = newData.email;
+      userColor = newData.color;
+
+      return {
+        name: userName,
+        email: userEmail,
+        color: userColor
+      };
+    }
+  };
+}
+// 3. Dynamically Updating Content using existing form
+
+const profile = userProfile("Your Name", "you@example.com", "#38bdf8");
+
+function renderProfile() {
+  const data = profile("get");
+
+  document.getElementById("displayName").textContent = data.name;
+  document.getElementById("displayEmail").textContent = data.email;
+  document.getElementById("displayColor").textContent = data.color;
+
+  document.getElementById("displayColor").style.color = data.color;
+}
+
+// Show initial profile on load
+renderProfile();
+
+// Update profile when form is submitted (no refresh)
+document.getElementById("profileForm").addEventListener("submit", function (e) {
+  e.preventDefault(); // stops page refresh
+
+  const newName = document.getElementById("nameInput").value;
+  const newEmail = document.getElementById("emailInput").value;
+  const newColor = document.getElementById("colorInput").value;
+
+  profile("update", {
+    name: newName,
+    email: newEmail,
+    color: newColor
+  });
+
+  renderProfile();
+});
+

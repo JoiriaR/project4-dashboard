@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Dashboard</title>
+</head>
+<body>
+  <h1>My Personal Dashboard</h1>
+
+  <section>
+    <h2>Profile Card</h2>
+    <p><strong>Name:</strong> <span id="displayName">Your Name</span></p>
+    <p><strong>Email:</strong> <span id="displayEmail">you@example.com</span></p>
+    <p><strong>Favorite Color:</strong> <span id="displayColor">#38bdf8</span></p>
+  </section>
+
+  <section>
+    <h2>Update Your Profile</h2>
+    <p id="message"></p>
+
+    <form id="profileForm">
+      <label>Name:</label><br />
+      <input id="nameInput" type="text" required /><br /><br />
+
+      <label>Email:</label><br />
+      <input id="emailInput" type="email" required /><br /><br />
+
+      <label>Favorite Color:</label><br />
+      <input id="colorInput" type="text" placeholder="#ff0000 or blue" /><br /><br />
+
+      <button type="submit">Update Profile</button>
+    </form>
+    
+    <h2>Profile History</h2>
+
+<button id="showHistoryBtn">Show History</button>
+<button id="sortHistoryBtn">Sort A–Z</button>
+
+<ul id="historyList"></ul>
+
+<div id="items"></div>
+
+  </section>
+
+  <script src="app.js"></script>
+<script src="functions_practice.js"></script>
+
+</body>
+</html>
